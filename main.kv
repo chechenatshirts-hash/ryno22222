@@ -1,0 +1,309 @@
+#:import dp kivy.metrics.dp
+
+ScreenManager:
+    LoginScreen:
+    HomeScreen:
+    OptionScreen:
+    CorrerScreen:
+    CansancioScreen:
+
+<LoginScreen>:
+    name: "login"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(24)
+        spacing: dp(16)
+        md_bg_color: 0.96,0.96,0.86,1
+
+        MDLabel:
+            text: "[b]RYNO[/b]"
+            halign: "center"
+            markup: True
+            font_style: "H2"
+            theme_text_color: "Custom"
+            text_color: 0,0.20,0.8,1
+
+        MDLabel:
+            text: "Bienvenido"
+            halign: "center"
+            font_style: "Subtitle1"
+
+        Image:
+            source: "assets/mas2.png"
+            size_hint: None, None
+            size: dp(230), dp(230)
+            allow_stretch: True
+            pos_hint: {"center_x": 0.5}
+
+        MDTextField:
+            id: username
+            hint_text: "Nombre de usuario"
+            mode: "fill"
+
+        MDTextField:
+            id: password
+            hint_text: "Contraseña"
+            password: True
+            mode: "fill"
+
+        MDRaisedButton:
+            text: "Iniciar sesión / Registrar"
+            md_bg_color: 0,0.5,1,1
+            pos_hint: {"center_x": 0.5}
+            on_release: app.login(username.text, password.text)
+
+        MDLabel:
+            id: login_status
+            text: ""
+            halign: "center"
+
+# ====================== HOME SCREEN ======================
+
+<HomeScreen>:
+    name: "home"
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: 0.96,0.96,0.86,1
+
+        MDTopAppBar:
+            title: "RYNO"
+            elevation: 10
+            left_action_items: [["menu", lambda x: nav_drawer.set_state('open')]]
+
+        MDNavigationLayout:
+            ScreenManager:
+                MDScreen:
+                    ScrollView:
+                        MDBoxLayout:
+                            id: home_box
+                            orientation: "vertical"
+                            spacing: dp(12)
+                            padding: dp(20)
+
+            MDNavigationDrawer:
+                id: nav_drawer
+                BoxLayout:
+                    orientation: "vertical"
+                    padding: dp(8)
+                    spacing: dp(8)
+                    ScrollView:
+                        MDList:
+                            OneLineIconListItem:
+                                text: "Cansancio Predictor"
+                                on_release:
+                                    nav_drawer.set_state("close")
+                                    app.go_to_cansancio()
+                                IconLeftWidget:
+                                    icon: "sleep"
+
+                            OneLineIconListItem:
+                                text: "Nivel de Lesión"
+                                on_release: app.open_option("Nivel de Riesgo de Lesión")
+                                IconLeftWidget:
+                                    icon: "alert"
+
+                            OneLineIconListItem:
+                                text: "Modo Competencia"
+                                on_release: app.open_option("Modo Competencia Personal")
+                                IconLeftWidget:
+                                    icon: "flag"
+
+                            OneLineIconListItem:
+                                text: "Motivación IA"
+                                on_release: app.open_option("Indicador de Motivación IA")
+                                IconLeftWidget:
+                                    icon: "robot"
+
+                            OneLineIconListItem:
+                                text: "Entreno Fantasma"
+                                on_release: app.open_option("Entreno Fantasma")
+                                IconLeftWidget:
+                                    icon: "ghost"
+
+                            OneLineIconListItem:
+                                text: "Simulador Ritmo Futuro"
+                                on_release: app.open_option("Simulador de Ritmo Futuro")
+                                IconLeftWidget:
+                                    icon: "speedometer"
+
+                            OneLineIconListItem:
+                                text: "Creador de Metas"
+                                on_release: app.open_option("Creador de Metas Inteligentes")
+                                IconLeftWidget:
+                                    icon: "target"
+
+                            OneLineIconListItem:
+                                text: "Recompensas"
+                                on_release: app.open_option("Recompensas Virtuales")
+                                IconLeftWidget:
+                                    icon: "trophy"
+
+                            OneLineIconListItem:
+                                text: "Análisis Técnica"
+                                on_release: app.open_option("Análisis de Técnica Falso")
+                                IconLeftWidget:
+                                    icon: "camera"
+
+                            OneLineIconListItem:
+                                text: "IA Rutina Personal"
+                                on_release: app.open_option("IA Rutina Personal")
+                                IconLeftWidget:
+                                    icon: "run-fast"
+
+                            OneLineIconListItem:
+                                text: "Chat Local RYNO"
+                                on_release: app.open_option("Chat Local RYNO")
+                                IconLeftWidget:
+                                    icon: "chat"
+
+# ====================== OPTION SCREEN ======================
+
+<OptionScreen>:
+    name: "option"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(12)
+        spacing: dp(12)
+        md_bg_color: 0.96,0.96,0.86,1
+
+        MDLabel:
+            id: option_title
+            text: "Opción"
+            halign: "center"
+            font_style: "H4"
+
+        ScrollView:
+            MDBoxLayout:
+                id: content_box
+                orientation: "vertical"
+                spacing: dp(10)
+                padding: dp(10)
+                adaptive_height: True
+
+# ====================== CORRER SCREEN ======================
+
+<CorrerScreen>:
+    name: "correr"
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(12)
+        padding: dp(14)
+        md_bg_color: 0.06,0.06,0.06,1
+
+        MDTopAppBar:
+            title: "START RUN"
+            elevation: 8
+            left_action_items: [["arrow-left", lambda x: setattr(app.root, 'current', 'home')]]
+
+        MDBoxLayout:
+            orientation: "vertical"
+            size_hint_y: None
+            height: dp(300)
+            padding: dp(14)
+            spacing: dp(12)
+
+            MDLabel:
+                id: cronometro_label
+                text: "00:00:00"
+                halign: "center"
+                font_style: "H2"
+                theme_text_color: "Custom"
+                text_color: 1,1,1,1
+                size_hint_y: None
+                height: dp(80)
+
+            MDLabel:
+                id: distance_label
+                text: "0.00 km"
+                halign: "center"
+                font_style: "H5"
+                theme_text_color: "Custom"
+                text_color: 0.8,0.95,0.8,1
+                size_hint_y: None
+                height: dp(30)
+
+            MDLabel:
+                id: calories_label
+                text: "0 kcal"
+                halign: "center"
+                font_style: "Subtitle1"
+                theme_text_color: "Custom"
+                text_color: 0.9,0.9,0.6,1
+                size_hint_y: None
+                height: dp(20)
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            spacing: dp(20)
+            size_hint_y: None
+            height: dp(80)
+            padding: dp(20)
+
+            MDRaisedButton:
+                text: "Iniciar"
+                md_bg_color: 0,0.6,0,1
+                on_release: app.iniciar_cronometro()
+
+            MDRaisedButton:
+                text: "Detener"
+                md_bg_color: 0.8,0,0,1
+                on_release: app.detener_cronometro()
+
+<CansancioScreen>:
+    name: "cansancio"
+
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: dp(20)
+        padding: dp(20)
+
+        MDLabel:
+            text: "Cansancio Predictor"
+            halign: "center"
+            font_style: "H5"
+
+        MDLabel:
+            text: "¿Dormiste bien anoche?"
+        MDSlider:
+            id: p1
+            min: 0
+            max: 10
+            value: 5
+
+        MDLabel:
+            text: "¿Qué tan cansado te sientes ahora?"
+        MDSlider:
+            id: p2
+            min: 0
+            max: 10
+            value: 5
+
+        MDLabel:
+            text: "¿Qué tanto estrés tuviste hoy?"
+        MDSlider:
+            id: p3
+            min: 0
+            max: 10
+            value: 5
+
+        MDLabel:
+            text: "¿Qué tan motivado estás para entrenar?"
+        MDSlider:
+            id: p4
+            min: 0
+            max: 10
+            value: 5
+
+        MDRaisedButton:
+            text: "Calcular Cansancio"
+            md_bg_color: 0, 0.5, 1, 1
+            pos_hint: {"center_x": 0.5}
+            on_release: app.calcular_cansancio(p1.value, p2.value, p3.value, p4.value)
+
+        MDLabel:
+            id: resultado
+            text: ""
+            halign: "center"
+            markup: True
+            font_style: "Subtitle1"
